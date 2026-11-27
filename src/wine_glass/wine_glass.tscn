@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bjymtq01dj38f"]
+
+[ext_resource type="ArrayMesh" uid="uid://2v26mwwyvftm" path="res://wine_glass/wine_glass.obj" id="1_4rk0s"]
+[ext_resource type="Shader" uid="uid://dthpm2lhdhx22" path="res://wine_glass/wine_glass.tres" id="1_0446x"]
+[ext_resource type="Script" uid="uid://dyuingwc8k1l0" path="res://wine_glass/wine_glass.gd" id="1_rasyw"]
+[ext_resource type="ArrayMesh" uid="uid://bpgtxve0wpcyp" path="res://wine_glass/wine.obj" id="3_76uxe"]
+[ext_resource type="Material" uid="uid://chnxselnoyr6u" path="res://wine_glass/wine_material.tres" id="4_rasyw"]
+
+[sub_resource type="Curve" id="Curve_gi3gg"]
+_data = [Vector2(0.48329735, 1), 0.0, 0.0, 0, 0, Vector2(0.49235314, 0), 0.0, 0.0, 0, 0, Vector2(0.9364847, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_l26mq"]
+curve = SubResource("Curve_gi3gg")
+
+[sub_resource type="Curve" id="Curve_7mi26"]
+_data = [Vector2(0.84092563, 0), 0.0, 0.0, 0, 0, Vector2(0.8687706, 0.08150458), 2.499751, 2.499751, 0, 0, Vector2(0.91176945, 0.97139305), 0.56813943, 0.56813943, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_gi3gg"]
+curve = SubResource("Curve_7mi26")
+
+[sub_resource type="Curve" id="Curve_l26mq"]
+_data = [Vector2(0.42419812, 0), 0.0, 0.0, 0, 0, Vector2(0.5436764, 0.962224), 0.0, 0.0, 0, 0, Vector2(0.9124793, 0.96489036), 0.0, 0.0, 0, 0, Vector2(1, 0.34414655), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_peww6"]
+curve = SubResource("Curve_l26mq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4rk0s"]
+render_priority = 0
+shader = ExtResource("1_0446x")
+shader_parameter/curve_frg_5 = SubResource("CurveTexture_peww6")
+shader_parameter/curve_frg_18 = SubResource("CurveTexture_l26mq")
+shader_parameter/LightPosWorld = Vector3(4800, 11600, -6300)
+shader_parameter/curve_frg_38 = SubResource("CurveTexture_gi3gg")
+
+[node name="WineGlass" type="Node3D" unique_id=1270783334]
+transform = Transform3D(1, 0, 0, 0, 0.9998043, 0.019782381, 0, -0.019782381, 0.9998043, 0, 0, 0)
+script = ExtResource("1_rasyw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=67289474]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=388604653]
+transform = Transform3D(1, 0, 0, 0, 0.94608533, 0.32391742, 0, -0.32391742, 0.94608533, 0, 5.051, 9.203)
+fov = 40.0
+
+[node name="Hand" type="Node3D" parent="." unique_id=918437792]
+
+[node name="Glass" type="MeshInstance3D" parent="Hand" unique_id=1611108753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0585959, 0.020945646)
+material_override = SubResource("ShaderMaterial_4rk0s")
+mesh = ExtResource("1_4rk0s")
+
+[node name="Wine" type="MeshInstance3D" parent="Hand/Glass" unique_id=297346373]
+material_override = ExtResource("4_rasyw")
+mesh = ExtResource("3_76uxe")

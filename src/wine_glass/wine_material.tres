@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://chnxselnoyr6u"]
+
+[ext_resource type="Shader" uid="uid://vp6mw28j3lci" path="res://wine_glass/wine.gdshader" id="1_cwj7x"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cwj7x")
+shader_parameter/fill_color = Color(0.32016462, 0.030063411, 0.08762198, 1)
+shader_parameter/surface_color = Color(0.73488075, 0.13272166, 0.25025257, 1)
+shader_parameter/fill_level = 0.0
+shader_parameter/ang_x = 0.0
+shader_parameter/ang_z = 0.0
+shader_parameter/pos_offset = Vector3(0, 1.5, 0)
+shader_parameter/wave_scale = 0.0

@@ -1,0 +1,35 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled;
+
+uniform vec3 fill_color: source_color;
+uniform vec3 surface_color: source_color;
+uniform float fill_level: hint_range(-1.0, 1.0, 0.01) = 0.0;
+uniform float ang_x: hint_range(-1.0, 1.0, 0.01) = 0.0;
+uniform float ang_z: hint_range(-1.0, 1.0, 0.01) = 0.0;
+uniform vec3 pos_offset;
+uniform float wave_scale = 0.05;
+
+
+void fragment() {
+	float cos_x = cos(ang_x);
+	float sin_x = sin(ang_x);
+	float cos_z = cos(ang_z);
+	float sin_z = sin(ang_z);
+	
+	mat3 rot_x = mat3(vec3(1.0, 0.0, 1.0), vec3(0.0, cos_x, sin_x), vec3(0.0, -sin_x, cos_x));
+	mat3 rot_z = mat3(vec3(cos_z, sin_z, 0.0), vec3(-sin_z, cos_z, 0.0), vec3(0.0, 0.0, 1.0));
+	vec3 ws_pos = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	ws_pos = rot_x * rot_z * (ws_pos - pos_offset);
+	
+	bool empty = fill_level < ws_pos.y + ((cos((TIME * 4.0) - (((ws_pos.x * 3.0) * PI/16.0) + (ws_pos.z * 3.0) * PI/16.0))) * wave_scale); 
+	
+	if (empty){
+		ALPHA = 0.0;
+	}else{
+		ALBEDO = fill_color;
+		if (!FRONT_FACING){
+			ALBEDO = surface_color;
+			}
+	}
+	ALPHA_SCISSOR_THRESHOLD = 1.0;
+}
