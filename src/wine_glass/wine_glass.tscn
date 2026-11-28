@@ -35,6 +35,10 @@ shader_parameter/curve_frg_18 = SubResource("CurveTexture_l26mq")
 shader_parameter/LightPosWorld = Vector3(4800, 11600, -6300)
 shader_parameter/curve_frg_38 = SubResource("CurveTexture_gi3gg")
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_ttr4i"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nnbv5"]
+
 [node name="WineGlass" type="Node3D" unique_id=1270783334]
 transform = Transform3D(1, 0, 0, 0, 0.9998043, 0.019782381, 0, -0.019782381, 0.9998043, 0, 0, 0)
 script = ExtResource("1_rasyw")
@@ -50,10 +54,33 @@ fov = 40.0
 [node name="Hand" type="Node3D" parent="." unique_id=918437792]
 
 [node name="Glass" type="MeshInstance3D" parent="Hand" unique_id=1611108753]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0585959, 0.020945646)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.059, 0)
 material_override = SubResource("ShaderMaterial_4rk0s")
 mesh = ExtResource("1_4rk0s")
 
 [node name="Wine" type="MeshInstance3D" parent="Hand/Glass" unique_id=297346373]
 material_override = ExtResource("4_rasyw")
 mesh = ExtResource("3_76uxe")
+
+[node name="Anchor" type="AnimatableBody3D" parent="Hand/Glass" unique_id=1561918936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5639431, 0.030944575)
+sync_to_physics = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hand/Glass/Anchor" unique_id=391492953]
+shape = SubResource("SphereShape3D_ttr4i")
+
+[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="Hand/Glass/Anchor" unique_id=1931071261]
+node_a = NodePath("..")
+node_b = NodePath("../../../../Pendulum")
+angular_limit_x/enabled = false
+angular_limit_y/enabled = false
+angular_limit_z/enabled = false
+
+[node name="Pendulum" type="RigidBody3D" parent="." unique_id=2081135341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1620598, 0.042779062)
+gravity_scale = 4.293
+linear_damp = 0.5
+angular_damp = 0.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pendulum" unique_id=1074794174]
+shape = SubResource("SphereShape3D_nnbv5")
