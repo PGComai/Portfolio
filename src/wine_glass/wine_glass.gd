@@ -49,10 +49,11 @@ func _process(delta: float) -> void:
 	wine_ang_x = lerp_angle(wine_ang_x, hand.rotation.x + pendulum_xz.y, 0.4)
 	wine_ang_z = lerp_angle(wine_ang_z, hand.rotation.z - pendulum_xz.x, 0.4)
 	
+	wine_material.set_shader_parameter("wine_seethru", minf(pendulum_xz.length_squared(), 1.0) * 0.5)
 	wine_material.set_shader_parameter("ang_x", wine_ang_x)
 	wine_material.set_shader_parameter("ang_z", wine_ang_z)
 	wine_material.set_shader_parameter("wave_scale", clampf(energy, 0.0, 0.1))
 	
 	offset *= 0.9
 	torque *= 0.8
-	energy *= 0.99
+	energy *= 0.98
