@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dn74da5bjx2px"]
+
+[ext_resource type="PackedScene" uid="uid://b1twdd2xdun0x" path="res://rug/rug.tscn" id="1_fgnwe"]
+
+[node name="RugViewer" type="Node3D" unique_id=494200346]
+
+[node name="rug" parent="." unique_id=452842399 instance=ExtResource("1_fgnwe")]

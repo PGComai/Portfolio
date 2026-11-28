@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b1twdd2xdun0x"]
+
+[ext_resource type="PackedScene" uid="uid://do5b5024b48k7" path="res://rug/rug.glb" id="1_wkiuc"]
+[ext_resource type="Material" uid="uid://ds6a1w77hu8y3" path="res://rug/rug_shader_material.tres" id="2_lwlgn"]
+
+[node name="rug" unique_id=452842399 instance=ExtResource("1_wkiuc")]
+
+[node name="Grid" parent="." index="0" unique_id=1328751779]
+material_override = ExtResource("2_lwlgn")

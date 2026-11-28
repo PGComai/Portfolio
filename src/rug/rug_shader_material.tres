@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ds6a1w77hu8y3"]
+
+[ext_resource type="Shader" uid="uid://b10lh0y4ivlyw" path="res://rug/rug.tres" id="1_u202u"]
+[ext_resource type="Texture2D" uid="uid://0kaw7ka6s4cp" path="res://rug/rug_RugAlbedo-RugAlpha.png" id="2_ulihd"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_e28co"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_net7c"]
+width = 128
+height = 128
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_e28co")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_u202u")
+shader_parameter/Contact = Vector3(-0.082, 0, -0.22)
+shader_parameter/contact_displacement = 1.437
+shader_parameter/contact_scale = 0.116
+shader_parameter/tex_vtx_26 = SubResource("NoiseTexture2D_net7c")
+shader_parameter/tex_frg_2 = ExtResource("2_ulihd")
+shader_parameter/Modulate = Color(1, 1, 1, 1)
