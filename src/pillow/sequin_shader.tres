@@ -1,0 +1,75 @@
+[gd_resource type="VisualShader" format=3 uid="uid://d3arcg41pctib"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_j3ja5"]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_1r6jo"]
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_j3ja5"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeRotationByAxis" id="VisualShaderNodeRotationByAxis_oxhaq"]
+default_input_values = [0, Vector3(0, 0, 0), 1, 0.0, 2, Vector3(0, 1, 0)]
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_pivje"]
+parameter_name = "Angle"
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_32kns"]
+constant = 0.05
+
+[sub_resource type="VisualShaderNodeSwitch" id="VisualShaderNodeSwitch_1r6jo"]
+default_input_values = [0, false, 1, Vector3(1, 1, 1), 2, Vector3(0, 0, 0)]
+op_type = 4
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_1r6jo"]
+expanded_output_ports = [0]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeCompare" id="VisualShaderNodeCompare_j3ja5"]
+default_input_values = [0, 0.0, 1, 0.5, 2, 1e-05]
+function = 4
+
+[sub_resource type="VisualShaderNodeCompare" id="VisualShaderNodeCompare_oxhaq"]
+default_input_values = [0, 0.0, 1, 0.5, 2, 1e-05]
+function = 2
+
+[sub_resource type="VisualShaderNodeIntOp" id="VisualShaderNodeIntOp_1r6jo"]
+operator = 7
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_a6tnw"]
+input_name = "vertex"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_fmtf4"]
+input_name = "normal"
+
+[resource]
+modes/cull = 2
+nodes/vertex/0/position = Vector2(1712, 32)
+nodes/vertex/2/node = SubResource("VisualShaderNodeInput_1r6jo")
+nodes/vertex/2/position = Vector2(-688, 144)
+nodes/vertex/3/node = SubResource("VisualShaderNodeCompare_j3ja5")
+nodes/vertex/3/position = Vector2(-224, 176)
+nodes/vertex/4/node = SubResource("VisualShaderNodeCompare_oxhaq")
+nodes/vertex/4/position = Vector2(-224, 368)
+nodes/vertex/5/node = SubResource("VisualShaderNodeIntOp_1r6jo")
+nodes/vertex/5/position = Vector2(64, 384)
+nodes/vertex/7/node = SubResource("VisualShaderNodeInput_a6tnw")
+nodes/vertex/7/position = Vector2(32, -160)
+nodes/vertex/8/node = SubResource("VisualShaderNodeInput_fmtf4")
+nodes/vertex/8/position = Vector2(-336, 48)
+nodes/vertex/10/node = SubResource("VisualShaderNodeVectorOp_1r6jo")
+nodes/vertex/10/position = Vector2(1280, -192)
+nodes/vertex/11/node = SubResource("VisualShaderNodeVectorOp_j3ja5")
+nodes/vertex/11/position = Vector2(768, -16)
+nodes/vertex/12/node = SubResource("VisualShaderNodeRotationByAxis_oxhaq")
+nodes/vertex/12/position = Vector2(976, 80)
+nodes/vertex/13/node = SubResource("VisualShaderNodeFloatParameter_pivje")
+nodes/vertex/13/position = Vector2(224, 176)
+nodes/vertex/14/node = SubResource("VisualShaderNodeFloatConstant_32kns")
+nodes/vertex/14/position = Vector2(224, 0)
+nodes/vertex/15/node = SubResource("VisualShaderNodeSwitch_1r6jo")
+nodes/vertex/15/position = Vector2(1399.9948, 28.659054)
+nodes/vertex/connections = PackedInt32Array(2, 1, 3, 0, 2, 2, 4, 0, 3, 0, 5, 0, 4, 0, 5, 1, 5, 0, 0, 6, 7, 0, 10, 0, 8, 0, 11, 0, 11, 0, 12, 0, 12, 0, 10, 1, 14, 0, 11, 1, 5, 0, 15, 0, 10, 0, 15, 1, 15, 0, 0, 0, 7, 0, 15, 2, 13, 0, 12, 1)
+nodes/fragment/2/node = SubResource("VisualShaderNodeInput_j3ja5")
+nodes/fragment/2/position = Vector2(-112, 144)
+nodes/fragment/connections = PackedInt32Array(2, 0, 0, 0)

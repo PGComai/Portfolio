@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cint7kh753ge3"]
+
+[ext_resource type="Shader" uid="uid://d3arcg41pctib" path="res://pillow/sequin_shader.tres" id="1_b3ttb"]
+[ext_resource type="ArrayMesh" uid="uid://pucstpy0qib" path="res://pillow/pillow.obj" id="2_brifc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nnbv5"]
+render_priority = 0
+shader = ExtResource("1_b3ttb")
+shader_parameter/Angle = -0.124
+
+[node name="SequinPillow" type="Node3D" unique_id=1779282294]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1256910736]
+material_override = SubResource("ShaderMaterial_nnbv5")
+mesh = ExtResource("2_brifc")
