@@ -1,0 +1,40 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cfix1xifjgfr5"]
+
+[ext_resource type="Shader" uid="uid://d3arcg41pctib" path="res://pillow/sequin_shader.tres" id="1_c051f"]
+[ext_resource type="Texture2D" uid="uid://bahy53us12nk0" path="res://pillow/sequin_alpha.png" id="2_jw2ce"]
+[ext_resource type="Texture2D" uid="uid://b4gf6gelpntqo" path="res://pillow/sequin_pattern_back.png" id="3_vr8h6"]
+[ext_resource type="Texture2D" uid="uid://dmgf0gqiqhsu1" path="res://pillow/sequin_pattern_front.png" id="4_g8b4h"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_oxhaq"]
+frequency = 0.0019
+offset = Vector3(2615.47, 0, 0)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_j3ja5"]
+noise = SubResource("FastNoiseLite_oxhaq")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_50ytq"]
+frequency = 0.0666
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fmtf4"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_50ytq")
+
+[sub_resource type="Curve" id="Curve_oxhaq"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.47951716, 0.114851594), 0.60978967, 0.60978967, 0, 0, Vector2(0.5177679, 0.8977618), 0.46451572, 0.46451572, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_j3ja5"]
+curve = SubResource("Curve_oxhaq")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_c051f")
+shader_parameter/SequinSize = 0.05
+shader_parameter/Rotation = SubResource("NoiseTexture2D_j3ja5")
+shader_parameter/curve_vtx_50 = SubResource("CurveTexture_j3ja5")
+shader_parameter/MaxSequinAngle = -1.34
+shader_parameter/RotationNoise = SubResource("NoiseTexture2D_fmtf4")
+shader_parameter/SequinPatternFront = ExtResource("4_g8b4h")
+shader_parameter/SequinPatternBack = ExtResource("3_vr8h6")
+shader_parameter/SequinAlpha = ExtResource("2_jw2ce")

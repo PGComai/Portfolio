@@ -1,53 +1,12 @@
 [gd_scene format=3 uid="uid://cint7kh753ge3"]
 
-[ext_resource type="Shader" uid="uid://d3arcg41pctib" path="res://pillow/sequin_shader.tres" id="1_b3ttb"]
+[ext_resource type="Material" uid="uid://cfix1xifjgfr5" path="res://pillow/sequin_shader_material.tres" id="1_b3ttb"]
 [ext_resource type="ArrayMesh" uid="uid://pucstpy0qib" path="res://pillow/pillow.obj" id="2_brifc"]
-[ext_resource type="Texture2D" uid="uid://bahy53us12nk0" path="res://pillow/sequin_alpha.png" id="2_je6f5"]
-[ext_resource type="Texture2D" uid="uid://b4gf6gelpntqo" path="res://pillow/sequin_pattern_back.png" id="3_61smc"]
-[ext_resource type="Texture2D" uid="uid://dmgf0gqiqhsu1" path="res://pillow/sequin_pattern_front.png" id="3_je6f5"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_oxhaq"]
-frequency = 0.0019
-offset = Vector3(521.69, 0, 0)
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_j3ja5"]
-noise = SubResource("FastNoiseLite_oxhaq")
-seamless = true
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_50ytq"]
-frequency = 0.0666
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fmtf4"]
-width = 64
-height = 64
-noise = SubResource("FastNoiseLite_50ytq")
-
-[sub_resource type="Curve" id="Curve_oxhaq"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.47951716, 0.114851594), 0.60978967, 0.60978967, 0, 0, Vector2(0.5177679, 0.8977618), 0.46451572, 0.46451572, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 4
-
-[sub_resource type="CurveTexture" id="CurveTexture_j3ja5"]
-curve = SubResource("Curve_oxhaq")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_nnbv5"]
-render_priority = 0
-shader = ExtResource("1_b3ttb")
-shader_parameter/SequinSize = 0.05
-shader_parameter/Rotation = SubResource("NoiseTexture2D_j3ja5")
-shader_parameter/curve_vtx_50 = SubResource("CurveTexture_j3ja5")
-shader_parameter/MaxSequinAngle = -1.34
-shader_parameter/RotationNoise = SubResource("NoiseTexture2D_fmtf4")
-shader_parameter/SequinPatternTrim = Vector2(-0.599, -0.617)
-shader_parameter/SequinPatternScale = Vector2(1.744, 1.115)
-shader_parameter/SequinPatternFront = ExtResource("3_je6f5")
-shader_parameter/SequinPatternBack = ExtResource("3_61smc")
-shader_parameter/SequinUVTrim = Vector2(0, -0.2)
-shader_parameter/SequinAlpha = ExtResource("2_je6f5")
 
 [node name="SequinPillow" type="Node3D" unique_id=1779282294]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1256910736]
 transform = Transform3D(0.84716964, -0.53132254, 0, 0.53132254, 0.84716964, 0, 0, 0, 1, 0, 0, 0)
-material_override = SubResource("ShaderMaterial_nnbv5")
+material_override = ExtResource("1_b3ttb")
 cast_shadow = 0
 mesh = ExtResource("2_brifc")
