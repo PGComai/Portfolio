@@ -176,7 +176,7 @@ op_type = 0
 [resource]
 modes/cull = 2
 flags/depth_prepass_alpha = true
-nodes/vertex/0/position = Vector2(1680, 106.666664)
+nodes/vertex/0/position = Vector2(1920, 66.666664)
 nodes/vertex/2/node = SubResource("VisualShaderNodeInput_h73od")
 nodes/vertex/2/position = Vector2(-253.33333, 813.3333)
 nodes/vertex/3/node = SubResource("VisualShaderNodeInput_mn084")
